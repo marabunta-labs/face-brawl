@@ -3,6 +3,10 @@
   "version": "0.2.0",
   "description": "Browser fighting game: your photo becomes the fighter's pixel-art face and takes realistic damage.",
   "private": true,
+  "author": { "name": "Marabunta Labs", "url": "https://github.com/marabunta-labs" },
+  "homepage": "https://face-brawl.vercel.app",
+  "repository": { "type": "git", "url": "https://github.com/marabunta-labs/face-brawl.git" },
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 8080"

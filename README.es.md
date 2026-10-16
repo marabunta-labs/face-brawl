@@ -2,6 +2,8 @@
 
 *Sube una cara. La IA la convierte en pixel art. Destrózala.* · [Read it in English](README.md)
 
+Hecho por [Marabunta Labs](https://github.com/marabunta-labs) · juega en https://face-brawl.vercel.app
+
 Juego de peleas en el navegador donde **tú eres el luchador**: le das una foto (o te la haces con la webcam o el
 móvil), detecta la cara, la recorta, la pasa a pixel art y se la pega a un boxeador. Cada golpe que recibes daña la
 foto real: moratones, ojos hinchados, cortes con sangre. 1 jugador contra la CPU, 2 jugadores y escalera Arcade.

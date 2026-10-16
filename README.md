@@ -2,6 +2,8 @@
 
 *Upload a face. AI turns it into pixel art. Smash it.* · [Léelo en español](README.es.md)
 
+Made by [Marabunta Labs](https://github.com/marabunta-labs) · play it at https://face-brawl.vercel.app
+
 A browser fighting game where **you are the fighter**: you give it a photo (or take one with your webcam or
 phone) and your face is detected, cut out, turned into pixel art and glued on a boxer's body. Every hit you
 take then damages the real photo: bruises, swollen eyes, cuts with blood. 1P vs CPU, 2 players, and an Arcade ladder.
@@ -54,8 +56,8 @@ stage card show a QR that opens `photo.html`.
 - **Deployed online (HTTPS):** the phone does **not** need to be on the same Wi-Fi. The two devices find each other
   through the free public PeerJS broker and then talk directly (WebRTC), so it works from mobile data too. HTTPS also
   gives the phone a live camera preview with a face guide. In rare cases (strict mobile carriers / corporate networks)
-  a direct connection cannot be opened; then try the same Wi-Fi, or add a TURN server (see `js/remote.js` and
-  `js/pad.js`, the `new Peer()` calls) or run your own PeerJS server.
+  a direct connection cannot be opened; PeerJS's public service also offers relay (TURN) servers as a fallback, and if it
+  still fails try the same Wi-Fi or run your own PeerJS server (the `new Peer()` calls in `js/remote.js`, `js/pad.js`, `js/photo.js`).
 - **Running on `localhost`:** the phone cannot reach "localhost", so type your computer's LAN IP (e.g.
   `192.168.1.20:8080`) in the dialog; both devices must be on the same Wi-Fi and the phone opens its camera app
   (live preview needs HTTPS).
