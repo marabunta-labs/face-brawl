@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#120a20">
+  <title>FACE BRAWL · Mando</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #1b1026; --panel: #231538; --gold: #fff27a; --accent: #ff4d6d; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #120a20; color: #f3e9ff; font-family: "Press Start 2P", monospace; touch-action: none; overscroll-behavior: none; }
+    #pad { height: 100%; display: grid; grid-template-columns: 1fr 0.8fr 1fr; grid-template-rows: auto 1fr; gap: 12px; padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+    header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; font-size: 10px; gap: 10px; }
+    #who { color: var(--gold); font-size: 14px; } #mh { font-size: 6px; opacity: .7; flex: 1; text-align: center; }
+    #status.ok { color: #6df08a; } #status.err { color: #ff6b7d; }
+    #retry { font: inherit; font-size: 8px; background: #3b2560; color: #fff; border: 3px solid var(--ink); padding: 8px; }
+    .grp { display: grid; gap: 12px; min-height: 0; }
+    .left { grid-template-columns: 1fr 1fr; }
+    .mid { grid-template-rows: 1fr 1fr; }
+    .right { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .right [data-a=special] { grid-column: 1 / -1; }
+    button[data-a] { font: inherit; font-size: clamp(14px, 4vw, 22px); color: #fff; background: var(--panel); border: 4px solid var(--ink); box-shadow: 0 5px 0 var(--ink), inset 0 0 0 3px #3b2560; touch-action: none; min-height: 0; padding: 0; line-height: 1.3; }
+    button[data-a].on { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink), inset 0 0 0 3px var(--gold); background: #3b2560; }
+    [data-a=punch] { background: #8c1f33; } [data-a=kick] { background: #1f4a8c; } [data-a=special] { background: #8c5a1f; } [data-a=block] { background: #2a5a3a; }
+    small { display: block; font-size: 6px; white-space: nowrap; margin-top: 6px; opacity: 0.8; }
+    body.offline #pad .grp { opacity: 0.35; pointer-events: none; }
+    #rot { display: none; position: fixed; inset: 0; background: #120a20; place-items: center; text-align: center; font-size: 11px; line-height: 2; padding: 30px; z-index: 5; }
+    @media (orientation: portrait) { #rot { display: grid; } }
+  </style>
+</head>
+<body>
+  <div id="rot" data-i18n-html="padpage.rotate">TURN YOUR PHONE<br>(landscape mode)</div>
+  <div id="pad">
+    <header><span id="who">P1</span><span id="status">…</span><span id="mh" data-i18n="padpage.menuHint">Menus: ◀ ▶ ▲ ■ move · 👊 OK · 🦵 back · ★ go on</span><button id="retry" data-i18n="padpage.retry">RETRY</button></header>
+    <div class="grp left"><button data-a="left">◀</button><button data-a="right">▶</button></div>
+    <div class="grp mid"><button data-a="jump">▲<small data-i18n="padpage.jump">JUMP</small></button><button data-a="block">■<small data-i18n="padpage.block">BLOCK</small></button></div>
+    <div class="grp right"><button data-a="special" data-i18n="padpage.super">★ SUPER</button><button data-a="punch">👊</button><button data-a="kick">🦵</button></div>
+  </div>
+  <script type="module" src="js/pad.js"></script>
+</body>
+</html>

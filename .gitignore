@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+# local test photos of places (license unknown: not published)
+test-stages/

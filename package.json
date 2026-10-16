@@ -1,0 +1,11 @@
+{
+  "name": "face-brawl",
+  "version": "0.2.0",
+  "description": "Browser fighting game: your photo becomes the fighter's pixel-art face and takes realistic damage.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080"
+  },
+  "keywords": ["game", "pixel-art", "mediapipe", "fighting-game", "webrtc"]
+}

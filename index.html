@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title data-i18n="doc.title">Face Brawl – turn your face into a pixel-art fighter | free browser fighting game</title>
+  <meta name="description" content="Face Brawl is a free browser fighting game: upload a photo and your face becomes a pixel-art boxer that takes realistic bruises and cuts. 1 player, 2 players and Arcade mode, in English and Spanish.">
+  <meta name="keywords" content="face brawl, fighting game, browser game, pixel art, photo game, face game, boxing game, arcade, free online game, 2 player game">
+  <meta name="author" content="Face Brawl">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#120a20">
+  <link rel="canonical" href="https://face-brawl.vercel.app/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/social/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Face Brawl">
+  <meta property="og:title" content="Face Brawl – your face, your fighter">
+  <meta property="og:description" content="Upload a photo and brawl as a pixel-art fighter in your browser. Free, no install, your photos never leave your device.">
+  <meta property="og:url" content="https://face-brawl.vercel.app/">
+  <meta property="og:image" content="https://face-brawl.vercel.app/assets/social/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Face Brawl title screen: two pixel-art boxers on a synthwave background">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Face Brawl – your face, your fighter">
+  <meta name="twitter:description" content="Upload a photo and brawl as a pixel-art fighter in your browser. Free, no install.">
+  <meta name="twitter:image" content="https://face-brawl.vercel.app/assets/social/og-image.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"VideoGame","name":"Face Brawl","url":"https://face-brawl.vercel.app/","image":"https://face-brawl.vercel.app/assets/social/og-image.png","description":"Face Brawl is a free browser fighting game: upload a photo and your face becomes a pixel-art boxer that takes realistic bruises and cuts. 1 player, 2 players and Arcade mode, in English and Spanish.","genre":["Fighting","Arcade"],"applicationCategory":"Game","operatingSystem":"Any (web browser)","gamePlatform":"Web browser","playMode":["SinglePlayer","MultiPlayer"],"inLanguage":["en","es"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript><p style="color:#fff;font-family:sans-serif;padding:24px"><b>Face Brawl</b> is a free browser fighting game: upload a photo and your face becomes a pixel-art boxer. It needs JavaScript enabled to run.</p></noscript>
+  <main id="setup" data-scr="title">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="crt" aria-hidden="true"></div>
+    <div class="flashwipe" aria-hidden="true"></div>
+
+    <button class="gear" id="gearSetup" type="button" data-i18n-title="gear.label" data-i18n-aria-label="gear.label" title="Settings" aria-label="Settings">⚙</button>
+
+    <nav class="steps" id="steps" hidden>
+      <button type="button" class="back" id="backBtn" data-i18n="nav.back">◀ BACK</button>
+      <ol>
+        <li data-step="mode"><b>1</b> <span data-i18n="step.mode">MODE</span></li>
+        <li data-step="fighters"><b>2</b> <span data-i18n="step.fighters">FIGHTERS</span></li>
+        <li data-step="stage"><b>3</b> <span data-i18n="step.stage">STAGE</span></li>
+      </ol>
+    </nav>
+
+    <!-- ===== 0 · TITLE ===== -->
+    <section class="scr" id="scr-title">
+      <div class="title-stage">
+        <canvas class="hero left" width="300" height="380"></canvas>
+        <h1 class="logo" aria-label="Face Brawl">
+          <span class="l1" data-text="FACE"></span>
+          <span class="l2" data-text="BRAWL"></span>
+        </h1>
+        <canvas class="hero right" width="300" height="380"></canvas>
+      </div>
+      <p class="sr-only" data-i18n="seo.about">Face Brawl is a free browser fighting game. Upload a photo and your face becomes a pixel-art boxer that takes realistic bruises, swollen eyes and cuts. Play 1 player against the computer, 2 players on one keyboard or with phone controllers, or climb the Arcade ladder. Your photos are processed in your browser and never uploaded.</p>
+      <p class="tag" data-i18n="title.tag">Upload a face. AI turns it into pixel art. Smash it.</p>
+      <button id="pressStart" class="pressstart" type="button" data-i18n="title.press">PRESS TO START</button>
+      <div class="minibar">
+        <button id="rosterBtn" class="cam" type="button" data-i18n="title.roster">👥 CHARACTERS</button>
+        <button id="statsBtn" class="cam" type="button" data-i18n="title.stats">🏆 RANKINGS</button>
+        <button id="padBtn" class="cam" type="button" data-i18n="title.pad">📱 PHONE AS CONTROLLER</button>
+        <button id="audioBtn" class="cam" type="button" data-i18n="music.on">🔊 MUSIC: ON</button>
+      </div>
+      <p class="copy"><span data-i18n="title.copy">FACE BRAWL · 1P/2P · YOUR FACE, YOUR FIGHTER</span> · <a href="legal.html" target="_blank" rel="noopener" data-i18n="title.legal">Privacy and terms</a></p>
+    </section>
+
+    <!-- ===== 1 · MODE ===== -->
+    <section class="scr" id="scr-mode" hidden>
+      <h2 class="banner"><span data-i18n="mode.title">CHOOSE GAME MODE</span></h2>
+      <div class="cards" id="modeCards">
+        <button class="mcard" type="button" data-mode="cpu" style="--c:#3df2ff">
+          <div class="sprites solo"><canvas width="200" height="260" data-hue="0"></canvas></div>
+          <b data-i18n="mode.cpu">1 PLAYER</b><span data-i18n="mode.cpu.d">You vs. the CPU</span>
+        </button>
+        <button class="mcard" type="button" data-mode="2p" style="--c:#ff3da6">
+          <div class="sprites"><canvas width="200" height="260" data-hue="0"></canvas><canvas width="200" height="260" data-hue="-60" data-flip="1"></canvas></div>
+          <b data-i18n="mode.2p">2 PLAYERS</b><span data-i18n="mode.2p.d">Same keyboard or phone</span>
+        </button>
+        <button class="mcard" type="button" data-mode="arcade" style="--c:#fff27a">
+          <div class="sprites tri"><canvas width="200" height="260" data-hue="40"></canvas><canvas width="200" height="260" data-hue="150"></canvas><canvas width="200" height="260" data-hue="250"></canvas></div>
+          <b data-i18n="mode.arcade">ARCADE</b><span data-i18n="mode.arcade.d">Your saved faces and clones, easy to hard</span>
+        </button>
+      </div>
+      <p class="hint2" data-i18n="mode.hint">← → to choose · ENTER to confirm</p>
+    </section>
+
+    <!-- ===== 2 · FIGHTERS ===== -->
+    <section class="scr" id="scr-fighters" hidden>
+      <h2 class="banner"><span data-i18n="fighters.title">CHOOSE FIGHTERS</span></h2>
+      <div class="vsrow">
+        <section class="slot p1" id="slot-p1">
+          <h3 data-i18n="fighters.p1">P1 · YOUR FACE</h3>
+          <label class="drop">
+            <input type="file" accept="image/*" hidden>
+            <span class="hint" data-i18n-html="drop.p1">Drag a photo<br>or click</span>
+            <canvas class="photo" width="96" height="96" hidden></canvas>
+          </label>
+          <div class="btnrow">
+            <button class="cam upload" type="button" data-i18n="btn.upload">📁 UPLOAD</button>
+            <button class="cam" type="button" data-i18n="btn.camera">📷 CAMERA</button>
+            <button class="cam phone" type="button" data-i18n="btn.phone">📱 PHONE</button>
+            <button class="cam reframe" type="button" data-i18n="btn.reframe" hidden>✏️ ADJUST</button>
+          </div>
+          <div class="strip"></div>
+          <label class="bodysel" hidden><span data-i18n="body.label">Body</span>
+            <select class="bodyKey">
+              <option value="boxer-sprite" selected data-i18n="body.pro">🥊 Boxer PRO</option>
+              <option value="female-sprite" data-i18n="body.fem">🥊 Female boxer</option>
+              <option value="boxer" data-i18n="body.boxer">Boxer</option>
+              <option value="heavy" data-i18n="body.heavy">Heavyweight</option>
+              <option value="agile" data-i18n="body.agile">Agile</option>
+              <option value="karate" data-i18n="body.karate">Karateka</option>
+            </select>
+          </label>
+          <div class="outfitsel"><div class="outfit-gallery"></div></div>
+          <button class="cam pickbtn" type="button" data-i18n="pick.btn">👥 Choose a saved character</button>
+          <p class="status" data-i18n="status.noPhoto">No photo</p>
+        </section>
+
+        <div class="vsmark" aria-hidden="true"><span>VS</span></div>
+
+        <section class="slot p2" id="slot-p2">
+          <h3 data-i18n="fighters.p2">RIVAL · OPTIONAL</h3>
+          <label class="drop">
+            <input type="file" accept="image/*" hidden>
+            <span class="hint" data-i18n-html="drop.p2">Another photo for the rival<br>(or it will be your evil clone)</span>
+            <canvas class="photo" width="96" height="96" hidden></canvas>
+          </label>
+          <div class="btnrow">
+            <button class="cam upload" type="button" data-i18n="btn.upload">📁 UPLOAD</button>
+            <button class="cam" type="button" data-i18n="btn.camera">📷 CAMERA</button>
+            <button class="cam phone" type="button" data-i18n="btn.phone">📱 PHONE</button>
+            <button class="cam reframe" type="button" data-i18n="btn.reframe" hidden>✏️ ADJUST</button>
+          </div>
+          <div class="strip"></div>
+          <label class="bodysel" hidden><span data-i18n="body.label">Body</span>
+            <select class="bodyKey">
+              <option value="boxer-sprite" selected data-i18n="body.pro">🥊 Boxer PRO</option>
+              <option value="female-sprite" data-i18n="body.fem">🥊 Female boxer</option>
+              <option value="boxer" data-i18n="body.boxer">Boxer</option>
+              <option value="heavy" data-i18n="body.heavy">Heavyweight</option>
+              <option value="agile" data-i18n="body.agile">Agile</option>
+              <option value="karate" data-i18n="body.karate">Karateka</option>
+            </select>
+          </label>
+          <div class="outfitsel"><div class="outfit-gallery"></div></div>
+          <button class="cam pickbtn" type="button" data-i18n="pick.btn">👥 Choose a saved character</button>
+          <button class="cam clonebtn" type="button" data-i18n="clone.btn" hidden>😈 Back to evil clone</button>
+          <p class="status" data-i18n="status.clone">Evil clone</p>
+        </section>
+      </div>
+
+      <div class="tourpanel" id="tourPanel" hidden>
+        <h3 data-i18n="tour.title">🏆 ARCADE RIVALS</h3>
+        <div class="tourchips" id="tourChips"></div>
+        <div class="btnrow"><button id="tourManage" class="cam" type="button" data-i18n="tour.manage">👥 VIEW / EDIT / ADD CHARACTERS</button></div>
+      </div>
+
+      <div class="opts">
+        <label id="diffWrap"><span data-i18n="diff.label">Difficulty</span>
+          <span class="chips" id="diffChips">
+            <button type="button" data-v="easy" data-i18n="diff.easy">EASY</button><button type="button" data-v="normal" class="on" data-i18n="diff.normal">NORMAL</button><button type="button" data-v="hard" data-i18n="diff.hard">HARD</button>
+          </span>
+        </label>
+        <label><span data-i18n="res.label">Face detail</span>
+          <select id="res"><option value="40" selected data-i18n="res.40">Pixel art</option><option value="20" data-i18n="res.20">Chunky pixel art</option><option value="0" data-i18n="res.0">Unpixelated (HD)</option></select>
+        </label>
+        <label><span data-i18n="hair.label">Hair</span>
+          <select id="hair"><option value="1" selected data-i18n="hair.1">With hair</option><option value="0" data-i18n="hair.0">No hair</option></select>
+        </label>
+        <button id="saveChar" class="cam" type="button" data-i18n="save.btn" disabled>💾 SAVE FACE</button>
+      </div>
+      <button id="toStage" class="go" type="button" data-i18n="toStage" disabled>CHOOSE STAGE ▶</button>
+    </section>
+
+    <!-- ===== 3 · STAGE ===== -->
+    <section class="scr" id="scr-stage" hidden>
+      <h2 class="banner"><span data-i18n="stage.title">CHOOSE STAGE</span></h2>
+      <div class="stage-grid" id="stageCards">
+        <button class="scard sel" type="button" data-stage="random"><canvas width="192" height="132"></canvas><b data-i18n="stage.random">RANDOM</b></button>
+        <button class="scard" type="button" data-stage="city"><canvas width="192" height="132"></canvas><b data-i18n="stage.city">NIGHT CITY</b></button>
+        <button class="scard" type="button" data-stage="dojo"><canvas width="192" height="132"></canvas><b data-i18n="stage.dojo">DOJO AT SUNSET</b></button>
+        <button class="scard" type="button" data-stage="rooftop"><canvas width="192" height="132"></canvas><b data-i18n="stage.rooftop">RAINY ROOFTOP</b></button>
+        <button class="scard" type="button" data-stage="ring"><canvas width="192" height="132"></canvas><b data-i18n="stage.ring">BOXING RING</b></button>
+        <button class="scard" type="button" data-stage="alley"><canvas width="192" height="132"></canvas><b data-i18n="stage.alley">NEON ALLEY</b></button>
+        <button class="scard" type="button" data-stage="gym"><canvas width="192" height="132"></canvas><b data-i18n="stage.gym">UNDERGROUND GYM</b></button>
+        <section class="scard custom" id="slot-bg" data-stage="custom">
+          <label class="drop">
+            <input type="file" accept="image/*" hidden>
+            <span class="hint" data-i18n-html="stage.custom">YOUR PHOTO<br>as a stage</span>
+            <canvas class="photo" width="96" height="54" hidden></canvas>
+          </label>
+          <div class="strip bgprev"></div>
+          <div class="bgbtns" hidden>
+            <button class="cam adjbtn" type="button" data-i18n="adj.btn">🔍 ADJUST</button>
+            <button class="cam savebg" type="button" data-i18n="stage.save">💾 SAVE STAGE</button>
+          </div>
+          <button class="cam phone" type="button" data-target="bg" data-i18n="stage.phone">📱 PHOTO WITH PHONE</button>
+          <p class="status" data-i18n="stage.customHint">A photo of where you want to fight</p>
+        </section>
+      </div>
+      <button id="start" class="go big" type="button" data-i18n="start" disabled>FIGHT!</button>
+      <p class="keys" id="keysHelp"></p>
+    </section>
+
+    <select id="mode" hidden><option value="cpu" selected>cpu</option><option value="2p">2p</option><option value="arcade">arcade</option></select>
+    <select id="diff" hidden><option value="easy">easy</option><option value="normal" selected>normal</option><option value="hard">hard</option></select>
+    <select id="stageSel" hidden><option value="random" selected>random</option><option value="city">city</option><option value="dojo">dojo</option><option value="rooftop">rooftop</option><option value="ring">ring</option><option value="alley">alley</option><option value="gym">gym</option></select>
+  </main>
+
+  <div id="ladder" hidden>
+    <h2></h2>
+    <div class="rungs" id="rungs"></div>
+    <p data-i18n="ladder.start">CLICK TO START THE FIGHT</p>
+  </div>
+
+  <div id="vs" hidden>
+    <div class="vs-l"><canvas width="160" height="160"></canvas><b></b></div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-r"><canvas width="160" height="160"></canvas><b></b></div>
+  </div>
+
+  <main id="stage" hidden>
+    <canvas id="screen"></canvas>
+    <div class="touch" id="touch">
+      <div><button data-act="left">◀</button><button data-act="right">▶</button><button data-act="jump">▲</button><button data-act="block">■</button></div>
+      <div><button data-act="special">★</button><button data-act="punch">👊</button><button data-act="kick">🦵</button></div>
+    </div>
+    <div id="endbar" hidden>
+      <button id="rematch" data-i18n="end.rematch">REMATCH</button>
+      <button id="replay" data-i18n="end.replay">SAVE REPLAY</button>
+      <button id="menu" data-i18n="end.menu">CHANGE FACES</button>
+    </div>
+    <button id="quit" title="Back to menu" data-i18n-title="quit.title">✕</button>
+    <button class="gear ingame" id="gearGame" type="button" data-i18n-title="gear.label" data-i18n-aria-label="gear.label" title="Settings" aria-label="Settings">⚙</button>
+    <button id="padQuick" title="Phone controllers" data-i18n-title="padQuick.title">📱</button>
+  </main>
+
+  <dialog id="cam">
+    <div class="camwrap">
+      <video id="camVideo" autoplay playsinline muted></video>
+      <canvas id="camGuide"></canvas>
+    </div>
+    <p id="camMsg" data-i18n="cam.center">Centre your face in the outline</p>
+    <div><button id="camShot" data-i18n="cam.shot">CAPTURE</button><button id="camCancel" data-i18n="cam.cancel">CANCEL</button></div>
+  </dialog>
+
+  <dialog id="padDlg">
+    <h2 style="font-size:11px;color:var(--gold);margin:0 0 10px" data-i18n="pad.title">PHONE = CONTROLLER</h2>
+    <p class="padhelp" data-i18n="pad.help">Scan the QR with your phone camera (same Wi-Fi as this computer). Turn the phone sideways.</p>
+    <label id="hostWrap" class="padhelp" hidden><span data-i18n="pad.host">IP of this computer on your network (the phone does not understand "localhost"):</span>
+      <input id="hostInput" placeholder="192.168.1.20:8080" spellcheck="false">
+    </label>
+    <div class="qrs">
+      <div id="qr0"><canvas></canvas><b>P1</b><span class="qs">—</span></div>
+      <div id="qr1"><canvas></canvas><b>P2</b><span class="qs">—</span></div>
+    </div>
+    <p id="padMsg"></p>
+    <button id="padClose" data-i18n="pad.close">CLOSE</button>
+  </dialog>
+
+  <dialog id="photoDlg">
+    <h2 id="photoTitle" style="font-size:11px;color:var(--gold);margin:0 0 10px" data-i18n="photo.title">PHOTO WITH YOUR PHONE</h2>
+    <p class="padhelp" data-i18n="photo.help">Scan the QR with your phone camera (same Wi-Fi as this computer), take the photo and it will arrive here by itself.</p>
+    <label id="photoHostWrap" class="padhelp" hidden><span data-i18n="pad.host">IP of this computer on your network (the phone does not understand "localhost"):</span>
+      <input id="photoHost" placeholder="192.168.1.20:8080" spellcheck="false">
+    </label>
+    <div class="qrs"><div id="photoQr"><canvas></canvas><span class="qs">—</span></div></div>
+    <p id="photoMsg" class="padhelp"></p>
+    <a id="photoLink" class="padhelp" target="_blank" rel="noopener"></a>
+    <button id="photoClose" data-i18n="pad.close">CLOSE</button>
+  </dialog>
+
+  <dialog id="adjDlg" class="wide">
+    <h2 style="font-size:12px;color:var(--gold);margin:0 0 8px" data-i18n="adj.title">ADJUST THE STAGE</h2>
+    <canvas id="adjCv" width="384" height="264"></canvas>
+    <p class="padhelp" data-i18n="adj.help">This is how the fight will look. Drag the picture to move it, use the mouse wheel or the sliders to zoom.</p>
+    <div class="bgctl">
+      <label><span data-i18n="stage.zoomL">Zoom</span> <input type="range" data-k="zoom" min="1" max="3" step="0.05" value="1" data-i18n-aria-label="stage.zoom" aria-label="Zoom in"></label>
+      <label><span data-i18n="stage.moveXL">Left / right</span> <input type="range" data-k="px" min="0" max="1" step="0.01" value="0.5" data-i18n-aria-label="stage.moveX" aria-label="Move horizontally"></label>
+      <label><span data-i18n="stage.moveYL">Up / down</span> <input type="range" data-k="py" min="0" max="1" step="0.01" value="0.5" data-i18n-aria-label="stage.moveY" aria-label="Move vertically"></label>
+    </div>
+    <div class="btnrow">
+      <button id="adjSave" type="button" class="cam" data-i18n="stage.save">💾 SAVE STAGE</button>
+      <button id="adjOk" type="button" data-i18n="adj.ok">✔ DONE</button>
+    </div>
+  </dialog>
+
+  <dialog id="pickDlg" class="wide">
+    <h2 style="font-size:12px;color:var(--gold);margin:0 0 10px" data-i18n="pick.dlgTitle">CHOOSE A CHARACTER</h2>
+    <div id="pickGrid" class="roster-grid"></div>
+    <div class="btnrow">
+      <button id="pickRandom" type="button" data-i18n="pick.random">🎲 RANDOM</button>
+      <button id="pickClose" type="button" data-i18n="pick.close">CLOSE</button>
+    </div>
+  </dialog>
+
+  <dialog id="rosterDlg" class="wide big">
+    <h2 style="font-size:12px;color:var(--gold);margin:0 0 10px" data-i18n="roster.title">MY CHARACTERS</h2>
+    <p class="padhelp" data-i18n="roster.help">Your saved faces. Add new ones from a photo, the camera or your phone; every card lets you use it as P1 or P2, rename it, adjust its face, send it to the Arcade or delete it.</p>
+    <div class="btnrow">
+      <button id="rosterAdd" type="button" data-i18n="roster.add">📁 UPLOAD</button>
+      <input id="rosterFile" type="file" accept="image/*" hidden>
+      <button id="rosterCam" type="button" data-i18n="btn.camera">📷 CAMERA</button>
+      <button id="rosterPhone" type="button" data-i18n="btn.phone">📱 PHONE</button>
+    </div>
+    <div id="rosterList" class="roster-grid"></div>
+    <p id="rosterMsg"></p>
+    <div class="btnrow"><button id="rosterClose" type="button" data-i18n="roster.close">CLOSE</button></div>
+  </dialog>
+
+  <dialog id="settingsDlg" class="wide">
+    <h2 style="font-size:12px;color:var(--gold);margin:0 0 12px" data-i18n="set.title">⚙ SETTINGS</h2>
+    <h3 class="sh" data-i18n="set.language">LANGUAGE</h3>
+    <div class="srow"><select id="setLang" aria-label="Language"></select></div>
+    <h3 class="sh" data-i18n="set.sound">SOUND</h3>
+    <div class="srow"><span data-i18n="set.music">Music</span><input id="setVol" type="range" min="0" max="100" step="5"><b id="setVolV">60</b><button id="setMute" class="cam" type="button">🔊 ON</button></div>
+    <h3 class="sh"><span data-i18n="set.controls">CONTROLS</span> <small data-i18n="set.controlsHint">(press a key to change it · Esc to cancel)</small></h3>
+    <div class="ctrls"><div id="ctl0"></div><div id="ctl1"></div></div>
+    <p class="padhelp" style="margin-top:8px" data-i18n="set.note">Against the CPU both key sets work at once. Pause: Esc or P (fixed).</p>
+    <div class="btnrow"><button id="setReset" class="cam" type="button" data-i18n="set.reset">RESET KEYS</button><button id="setClose" type="button" data-i18n="set.close">CLOSE</button></div>
+  </dialog>
+
+  <dialog id="statsDlg">
+    <h2 style="font-size:11px;color:var(--gold);margin:0 0 10px" data-i18n="stats.title">RANKINGS AND STATS</h2>
+    <div id="statsBody"></div>
+    <div><button id="statsReset" data-i18n="stats.reset">CLEAR DATA</button><button id="statsClose" data-i18n="stats.close">CLOSE</button></div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

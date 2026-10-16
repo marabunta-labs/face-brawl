@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /anim-editor.html
+Disallow: /pad.html
+Disallow: /photo.html
+
+Sitemap: https://face-brawl.vercel.app/sitemap.xml

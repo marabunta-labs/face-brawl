@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow"><title>Lab · Face Brawl</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#150c26; --panel:#221436; --line:#3b2560; --ink:#0c0616; --gold:#ffd27a; --green:#6df08a; --pink:#ff4d6d; --cyan:#3df2ff; --muted:#9a86c0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:#e8e0f0; font:12px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  header { display:flex; align-items:center; gap:14px; padding:10px 16px; border-bottom:2px solid var(--line); background:#1a0f2e; position:sticky; top:0; z-index:5; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:15px; color:var(--gold); }
+  header a { color:var(--cyan); text-decoration:none; font-size:11px; }
+  #status { color:var(--muted); font-size:11px; margin-left:auto; }
+  .wrap { display:flex; gap:14px; padding:14px; align-items:flex-start; }
+  aside { width:290px; flex:none; background:var(--panel); border:2px solid var(--line); padding:12px; display:flex; flex-direction:column; gap:10px; position:sticky; top:62px; max-height:calc(100vh - 76px); overflow:auto; }
+  aside h3 { margin:6px 0 0; font-size:11px; color:var(--cyan); letter-spacing:1px; }
+  aside label { display:flex; flex-direction:column; gap:3px; font-size:11px; color:var(--muted); }
+  aside label.row { flex-direction:row; align-items:center; gap:6px; }
+  select, input[type=range], button, input[type=file] { font:inherit; }
+  select, input[type=file] { background:var(--ink); color:#e8e0f0; border:1px solid var(--line); padding:4px; }
+  button { background:#3b2560; color:#fff; border:1px solid #5a3a90; padding:5px 9px; cursor:pointer; }
+  button:hover { background:#52328a; } button.on { background:var(--pink); border-color:#ff8aa0; }
+  main { flex:1; min-width:0; }
+  nav.tabs { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:12px; }
+  nav.tabs button { padding:8px 12px; border-bottom:3px solid transparent; background:#1d1230; }
+  nav.tabs button.on { background:var(--panel); border-bottom-color:var(--gold); color:var(--gold); }
+  .tab { display:none; } .tab.on { display:block; }
+  .card { background:var(--panel); border:2px solid var(--line); padding:10px; margin-bottom:12px; }
+  .card h2 { margin:0 0 8px; font-size:12px; color:var(--green); }
+  .hint { color:var(--muted); font-size:11px; margin:0 0 8px; }
+  canvas { image-rendering:pixelated; background:var(--ink); border:1px solid #000; max-width:100%; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .scen { display:flex; flex-wrap:wrap; gap:4px; margin:8px 0; }
+  .info { background:var(--ink); border:1px solid var(--line); padding:8px; font-size:11px; color:#cfc4e8; white-space:pre; min-width:230px; }
+  .grid { display:flex; flex-wrap:wrap; gap:14px; }
+  .anim { background:#241833; border:2px solid #3b2560; padding:8px; width:220px; }
+  .anim h2 { font-size:12px; margin:0 0 6px; color:var(--green); }
+  .stage { background:var(--ink); border:1px solid #000; display:flex; align-items:flex-end; justify-content:center; height:260px; }
+  .frames { display:flex; gap:3px; flex-wrap:wrap; margin-top:6px; }
+  .frames canvas { width:40px; height:58px; }
+  .ctl { display:flex; align-items:center; gap:6px; font-size:10px; margin-top:6px; } .ctl input { width:90px; }
+  .meta { font-size:9px; color:var(--muted); margin-top:4px; }
+  table.map { border-collapse:collapse; font-size:11px; } table.map td, table.map th { border:1px solid var(--line); padding:3px 8px; text-align:left; } table.map th { color:var(--gold); }
+  @media (max-width:900px){ .wrap{flex-direction:column} aside{width:100%;position:static;max-height:none} }
+</style></head>
+<body>
+<header>
+  <h1>🧪 Face Brawl Lab</h1>
+  <a href="index.html">← back to the game</a>
+  <span id="status">Loading…</span>
+</header>
+<div class="wrap">
+  <aside>
+    <h3>FACE</h3>
+    <label>Test photo <select id="faceSel"></select></label>
+    <label>…or upload one <input id="faceFile" type="file" accept="image/*"></label>
+    <label>Detail <select id="grid"><option value="40">Pixel art</option><option value="20">Chunky pixel art</option><option value="0">Unpixelated (HD)</option></select></label>
+    <label class="row"><input id="hair" type="checkbox" checked> With hair</label>
+    <h3>CLONE / RIVAL</h3>
+    <label>Face and body hue <input id="hue" type="range" min="0" max="350" step="10" value="150"><span id="hueV">150°</span></label>
+    <label>Body <select id="body"><option value="boxer">Boxer PRO</option><option value="female">Female boxer</option></select></label>
+    <label>Body skin <select id="skin"><option value="">Auto (from the face)</option><option value="#f3d2b4">Tone 1</option><option value="#e2ae84">Tone 2</option><option value="#c58a5a">Tone 3</option><option value="#9a6238">Tone 4</option><option value="#6f4328">Tone 5</option><option value="#43271a">Tone 6</option></select></label>
+    <label>Accessory <select id="acc"><option value="none">None</option><option value="mustache">Mustache</option><option value="glasses">Glasses</option><option value="patch">Eye patch</option></select></label>
+    <h3>FIGHTER STATE</h3>
+    <label>Health <input id="hp" type="range" min="1" max="100" value="100"><span id="hpV">100</span></label>
+    <label>Wounds from <select id="hurt"><option value="punch">Punches (bruises)</option><option value="kick">Kicks (cuts)</option></select></label>
+    <p class="hint">Everything is computed with the same code as the game (face.js, damage.js, expr.js, game.js).</p>
+  </aside>
+  <main>
+    <nav class="tabs" id="tabs"></nav>
+
+    <section class="tab" id="tab-live">
+      <div class="card">
+        <h2>🎬 Live combat (real engine, no sound)</h2>
+        <p class="hint">Plays real game situations on a loop: attacks, hits taken, blocking, KO… with the expression and head movement they would have in a match. Pause and step tick by tick.</p>
+        <div class="row">
+          <label>Fighter <select id="subject"><option value="0">P1 (you)</option><option value="1">Clone / rival</option></select></label>
+          <label>Stage <select id="stageSel"></select></label>
+          <label>Zoom <select id="zoom"><option value="1">1× full</option><option value="2" selected>2×</option><option value="3">3×</option><option value="4">4×</option></select></label>
+          <label>Speed <input id="speed" type="range" min="0.1" max="1.5" step="0.05" value="0.6"><span id="speedV">0.6×</span></label>
+          <button id="play" class="on">⏸ Pause</button><button id="stepBtn">⏭ +1 tick</button><button id="restart">↺ Restart</button>
+        </div>
+        <div class="scen" id="scen"></div>
+        <div class="row" style="align-items:flex-start">
+          <canvas id="live" width="768" height="528"></canvas>
+          <div class="info" id="info"></div>
+        </div>
+        <canvas id="game" width="384" height="264" style="display:none"></canvas>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-expr">
+      <div class="card">
+        <h2>😖 Grimaces × damage stages</h2>
+        <p class="hint">Each column is a game expression, each row a damage stage (0 = healthy … 4 = wrecked). Click a cell to see it larger. <button id="dlExpr">⬇ PNG</button></p>
+        <canvas id="exprCv"></canvas>
+        <div class="row" style="margin-top:10px"><canvas id="exprBig" width="320" height="320"></canvas><div class="info" id="exprInfo"></div></div>
+      </div>
+      <div class="card"><h2>When does each one appear?</h2>
+        <table class="map"><tr><th>Expression</th><th>Situation</th></tr>
+        <tr><td>normal</td><td>idle</td></tr><tr><td>angry</td><td>punches, parry and block (clenched teeth, slanted eyebrows)</td></tr>
+        <tr><td>shout</td><td>kick, super, grab, sweep and projectile (shout)</td></tr>
+        <tr><td>hurt</td><td>normal hit taken</td></tr><tr><td>ouch</td><td>heavy hit (kick, sweep, super)</td></tr>
+        <tr><td>dazed</td><td>KO or stunned with heavy damage</td></tr><tr><td>tired</td><td>low health while not attacking</td></tr><tr><td>happy</td><td>victory and intro</td></tr>
+        <tr><td>strain</td><td>(no longer used when blocking; still available)</td></tr></table></div>
+    </section>
+
+    <section class="tab" id="tab-dmg">
+      <div class="card"><h2>🩹 Damage stages</h2><p class="hint">The 5 stages with bruises (punches) and with cuts (kicks), at the chosen resolution. <button id="dlDmg">⬇ PNG</button></p><canvas id="dmgCv"></canvas></div>
+    </section>
+
+    <section class="tab" id="tab-clone">
+      <div class="card"><h2>👥 Clones: hue × accessory</h2><p class="hint">How the rival that is a copy of you looks with each hue (face + shorts/gloves) and each accessory. <button id="dlClone">⬇ PNG</button></p><canvas id="cloneCv"></canvas></div>
+    </section>
+
+    <section class="tab" id="tab-stages">
+      <div class="card"><h2>🏟 Stages</h2><p class="hint">The four maps with both fighters on guard (perspective floor, shadows and effects).</p><div class="row" id="stageGrid"></div></div>
+    </section>
+
+    <section class="tab" id="tab-face">
+      <div class="card"><h2>🔬 Face pipeline</h2><p class="hint">Original photo with the outline and detected points · hair mask · high-resolution crop · game result.</p><div class="row" id="faceSteps" style="align-items:flex-start"></div></div>
+    </section>
+
+    <section class="tab" id="tab-body">
+      <div class="card"><h2>🦴 Body animations (sprite sheet)</h2>
+        <p class="hint">Each animation of the chosen body on a loop, at the same scale. Green = neck; yellow = face drop. <label style="display:inline"><input type="checkbox" id="bodyFace" checked> with face</label></p>
+        <div class="grid" id="bodyGrid"></div></div>
+    </section>
+  </main>
+</div>
+<script type="module" src="js/lab.js"></script>
+</body></html>
