@@ -81,9 +81,15 @@ the real URL run
 and commit. Then add the site in Google Search Console and submit `sitemap.xml`. HTTPS is needed for the phone camera
 preview and the webcam.
 
+**Analytics (optional):** `consent-ga.js` shows a cookie notice and loads Google Analytics 4 only after the visitor
+accepts. It does nothing while the `data-ga-id` attribute of its `<script>` tag (in `index.html` and `legal.html`) is empty:
+to turn it on, put your GA4 measurement ID there (`data-ga-id="G-XXXXXXXXXX"`). `data-privacy` points to the privacy page
+(`/legal`), which documents the cookies and has a "Manage cookies" button.
+
 The repository includes a few sample photos of public figures (`test-faces/`, and their pixel-art versions in
 `assets/menu-faces/` and `assets/demo-rivals/`) for demonstration. Delete those folders if you prefer: the title screen
-then falls back to built-in cartoon faces.
+then falls back to built-in cartoon faces. `.vercelignore` keeps `test-faces/` (only used by the developer lab) and
+`scripts/` out of the Vercel deployment.
 
 ## Privacy and license
 
@@ -96,7 +102,8 @@ licensed ([`LICENSE`](LICENSE)); third-party components are listed in
     index.html, style.css      game shell and styles
     pad.html, photo.html       phone pages (gamepad / photo sender)
     anim-editor.html           developer lab (see below)
-    legal.html                 privacy and terms
+    legal.html                 privacy, cookies and terms
+    consent-ga.js              cookie notice + Google Analytics 4 loader (off while data-ga-id is empty)
     js/
       main.js                  UI glue: slots, menus, dialogs, arcade flow
       menu.js, menufx.js       screen navigation and animated synthwave background

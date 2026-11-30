@@ -3,9 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Face Brawl · Privacy and terms</title>
-  <meta name="description" content="How Face Brawl handles your photos (they stay in your browser), the phone connection, third-party services and the sample faces.">
-  <link rel="canonical" href="https://face-brawl.vercel.app/legal.html">
+  <title>Face Brawl · Privacy, cookies and terms</title>
+  <meta name="description" content="How Face Brawl handles your photos (they stay in your browser), the phone connection, optional analytics cookies, third-party services and the sample faces.">
+  <link rel="canonical" href="https://face-brawl.vercel.app/legal">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Face Brawl">
+  <meta property="og:title" content="Face Brawl · Privacy, cookies and terms">
+  <meta property="og:description" content="How Face Brawl handles your photos (they stay in your browser), the phone connection, optional analytics cookies, third-party services and the sample faces.">
+  <meta property="og:url" content="https://face-brawl.vercel.app/legal">
+  <meta property="og:image" content="https://face-brawl.vercel.app/assets/social/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <style>
     :root { color-scheme: dark; }
@@ -13,17 +20,24 @@
     main { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
     h1 { color: #fff27a; font-size: 22px; } h2 { color: #6df0ff; margin-top: 28px; font-size: 17px; }
     a { color: #ff8ad8; } hr { border: 0; border-top: 1px solid #3b2560; margin: 36px 0; }
+    code { color: #fff27a; }
+    .cookiebtn { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 8px; border: 1px solid #6df0ff; background: transparent; color: #e8dcff; cursor: pointer; }
+    .cookiebtn:hover { background: #2a1450; }
   </style>
+  <script src="/consent-ga.js" defer data-ga-id="" data-privacy="/legal"></script>
 </head>
 <body>
 <main>
-  <p><a href="./">← Face Brawl</a> · made by <a href="https://github.com/marabunta-labs" target="_blank" rel="noopener">Marabunta Labs</a></p>
+  <p><a href="./">← Face Brawl</a> · made by <a href="https://marabunta-labs.vercel.app" target="_blank" rel="noopener">Marabunta Labs</a></p>
 
-  <h1>Privacy and terms (English)</h1>
+  <h1>Privacy, cookies and terms (English)</h1>
+  <p>Last updated: 30 November 2026</p>
+  <h2>Who is responsible</h2>
+  <p>Face Brawl is a Marabunta Labs project. Contact: <a href="mailto:rodolerio@gmail.com">rodolerio@gmail.com</a>.</p>
   <h2>Your photos stay on your device</h2>
   <p>Face detection, cut-out, pixel art and damage effects all run inside your browser. The game has no server of its own:
-  your photos are never uploaded, stored by us or shared. Saved characters, stats, key bindings and language are kept only
-  in your browser's local storage on this device, and you can clear them at any time from the game or the browser settings.</p>
+  your photos are never uploaded, stored by us or shared. Saved characters, stats, key bindings, language and your cookie choice
+  are kept only in your browser's local storage on this device, and you can clear them at any time from the game or the browser settings.</p>
   <h2>Phone connection</h2>
   <p>When you pair a phone (controller or camera) the two devices talk directly over WebRTC. A public PeerJS broker is used
   only to introduce the devices to each other (it sees connection metadata such as IP addresses, not your photos or inputs).
@@ -31,6 +45,30 @@
   <h2>Other services</h2>
   <p>The page loads the MediaPipe models and library, PeerJS, a QR library and the Press Start 2P font from public CDNs
   (Google, jsDelivr, Google Fonts), which can see your IP address like any website you visit.</p>
+  <h2>Web analytics (only with your consent)</h2>
+  <p>If you click "Accept" in the cookie notice, we use Google Analytics 4 to measure, in aggregate, how the site is used:
+  pages visited, visit duration, device and browser type, and approximate location (country and city). Google Analytics 4
+  does not log or store IP addresses. It sets the <code>_ga</code> and <code>_ga_&lt;ID&gt;</code> cookies (up to 2 years).
+  We do not use this data for advertising or to build personal profiles. If you click "Reject" or do not answer, Google
+  Analytics is not loaded.</p>
+  <p><button type="button" class="cookiebtn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Manage cookies</button></p>
+  <h2>Legal basis</h2>
+  <p>Your consent (GDPR art. 6.1(a) and Spanish LSSI art. 22.2) for Google Analytics. You can withdraw it at any time with the
+  "Manage cookies" button or by clearing your browser cookies. Rejecting does not limit your use of the game. The local
+  storage that remembers your characters, settings and language is strictly necessary for the features you ask for and does
+  not need consent. Hosting and the phone connection are needed to run the site and the features you request (GDPR art. 6.1(b)
+  and 6.1(f)).</p>
+  <h2>Recipients and transfers</h2>
+  <p>Google Ireland Limited provides Google Analytics and may transfer data to Google LLC (USA) under the EU-US Data Privacy
+  Framework. The site is hosted on Vercel, and the services listed above (public CDNs and the PeerJS broker) receive the
+  technical data of your connection, such as your IP address.</p>
+  <h2>Retention</h2>
+  <p>Google Analytics data is kept for up to 14 months. What is kept in your browser's local storage stays on your device
+  until you clear it.</p>
+  <h2>Your rights</h2>
+  <p>You can exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to
+  <a href="mailto:rodolerio@gmail.com">rodolerio@gmail.com</a>. If you believe your data has not been handled properly, you
+  can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
   <h2>Sample faces</h2>
   <p>The demo ships with a few sample photos of public figures to show how the game works. They are used for illustration only,
   imply no endorsement or affiliation, and are not covered by the software license. If you are pictured and want yours removed,
@@ -39,14 +77,21 @@
   <p>This is an entertainment project. Only upload photos of people who agree to it, and do not use the game to harass, mock
   or harm anyone. You are responsible for the photos you use. The game is provided "as is", without warranty (see the MIT
   license in the repository).</p>
+  <h2>Changes</h2>
+  <p>If this policy changes, this page will be updated with a new date.</p>
 
   <hr>
 
-  <h1>Privacidad y términos (Español)</h1>
+  <div lang="es">
+  <h1>Privacidad, cookies y términos (Español)</h1>
+  <p>Última actualización: 30 de noviembre de 2026</p>
+  <h2>Responsable</h2>
+  <p>Face Brawl es un proyecto de Marabunta Labs. Contacto: <a href="mailto:rodolerio@gmail.com">rodolerio@gmail.com</a>.</p>
   <h2>Tus fotos no salen de tu dispositivo</h2>
   <p>La detección de la cara, el recorte, el pixel art y los efectos de daño se ejecutan en tu navegador. El juego no tiene
   servidor propio: tus fotos nunca se suben, ni las guardamos ni las compartimos. Los personajes guardados, estadísticas,
-  teclas e idioma se guardan solo en el almacenamiento local de tu navegador, y puedes borrarlos cuando quieras.</p>
+  teclas, idioma y tu elección sobre las cookies se guardan solo en el almacenamiento local de tu navegador, y puedes
+  borrarlos cuando quieras.</p>
   <h2>Conexión del móvil</h2>
   <p>Al emparejar un móvil (mando o cámara) los dos dispositivos hablan directamente por WebRTC. Un servidor público de PeerJS
   solo sirve para presentarlos (ve metadatos de conexión como las direcciones IP, no tus fotos ni tus pulsaciones). Las fotos
@@ -54,6 +99,30 @@
   <h2>Otros servicios</h2>
   <p>La página carga los modelos y la librería de MediaPipe, PeerJS, una librería de QR y la tipografía Press Start 2P desde
   CDN públicos (Google, jsDelivr, Google Fonts), que pueden ver tu dirección IP como cualquier web que visitas.</p>
+  <h2>Analítica web (solo con tu consentimiento)</h2>
+  <p>Si pulsas «Aceptar» en el aviso de cookies, usamos Google Analytics 4 para medir de forma agregada cómo se usa la web:
+  páginas visitadas, duración de la visita, tipo de dispositivo y navegador, y ubicación aproximada (país y ciudad). Google
+  Analytics 4 no registra ni almacena direcciones IP. Instala las cookies <code>_ga</code> y <code>_ga_&lt;ID&gt;</code>
+  (hasta 2 años). No usamos estos datos para publicidad ni para elaborar perfiles personales. Si pulsas «Rechazar» o no
+  respondes, Google Analytics no se carga.</p>
+  <p><button type="button" class="cookiebtn" onclick="window.openCookieSettings &amp;&amp; window.openCookieSettings()">Gestionar cookies</button></p>
+  <h2>Base legal</h2>
+  <p>Tu consentimiento (art. 6.1.a RGPD y art. 22.2 LSSI) para la analítica con Google Analytics. Puedes retirarlo en
+  cualquier momento con el botón «Gestionar cookies» o borrando las cookies del navegador. Rechazar no limita el uso del
+  juego. El almacenamiento local que recuerda tus personajes, ajustes e idioma es estrictamente necesario para las funciones
+  que pides y no requiere consentimiento. El alojamiento y la conexión del móvil son necesarios para ofrecer la web y las
+  funciones que solicitas (art. 6.1.b y 6.1.f RGPD).</p>
+  <h2>Destinatarios y transferencias</h2>
+  <p>Google Ireland Limited presta el servicio de Google Analytics y puede transferir datos a Google LLC (EE. UU.) bajo el
+  Marco de Privacidad de Datos UE-EE. UU. La web se aloja en Vercel, y los servicios indicados arriba (CDN públicos y el
+  servidor de PeerJS) reciben los datos técnicos de tu conexión, como tu dirección IP.</p>
+  <h2>Conservación</h2>
+  <p>Los datos de Google Analytics se conservan hasta 14 meses. Lo que se guarda en el almacenamiento local de tu navegador
+  permanece en tu dispositivo hasta que lo borres.</p>
+  <h2>Tus derechos</h2>
+  <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a
+  <a href="mailto:rodolerio@gmail.com">rodolerio@gmail.com</a>. Si consideras que tus datos no se han tratado correctamente,
+  puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
   <h2>Caras de ejemplo</h2>
   <p>La demo incluye algunas fotos de personajes públicos para mostrar cómo funciona el juego. Se usan solo a modo ilustrativo,
   no implican apoyo ni relación alguna y no están cubiertas por la licencia del software. Si apareces y quieres que se retire
@@ -62,6 +131,9 @@
   <p>Es un proyecto de entretenimiento. Sube solo fotos de personas que estén de acuerdo y no uses el juego para acosar,
   ridiculizar o dañar a nadie. Eres responsable de las fotos que uses. El juego se ofrece «tal cual», sin garantía (ver la
   licencia MIT del repositorio).</p>
+  <h2>Cambios</h2>
+  <p>Si esta política cambia, se actualizará en esta página con una nueva fecha.</p>
+  </div>
 </main>
 </body>
 </html>

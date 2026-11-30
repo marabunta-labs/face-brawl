@@ -56,6 +56,11 @@ comando de build y con la raíz como directorio de salida (`vercel.json` ya aña
 Open Graph, JSON-LD, `sitemap.xml` y `robots.txt`; cuando tengas la URL real ejecuta `node scripts/set-site-url.mjs https://tu-dominio.com`.
 También vale GitHub Pages (Settings → Pages → *Deploy from a branch* → `main` / raíz). El repositorio incluye algunas fotos de ejemplo de personajes públicos (`test-faces/` y sus versiones pixel art en
 `assets/menu-faces/`, que decoran el título). Bórralas si prefieres: el título usará entonces caras de dibujo.
+`.vercelignore` deja `test-faces/` (solo lo usa el laboratorio) y `scripts/` fuera del despliegue en Vercel.
+
+Analítica (opcional): `consent-ga.js` muestra el aviso de cookies y carga Google Analytics 4 solo si el visitante acepta. No hace nada
+mientras el atributo `data-ga-id` de su etiqueta `<script>` (en `index.html` y `legal.html`) esté vacío; para activarlo pon ahí tu ID de
+medición (`data-ga-id="G-XXXXXXXXXX"`).
 
 Privacidad y términos: [`legal.html`](legal.html). Licencia MIT: [`LICENSE`](LICENSE).
 
