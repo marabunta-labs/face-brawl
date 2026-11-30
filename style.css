@@ -154,7 +154,7 @@ dialog.framer h2 { font-size: 11px; color: var(--gold); margin: 0 0 8px; }
 .hero.right { animation-delay: .65s; filter: hue-rotate(150deg) drop-shadow(0 0 18px #3df2ffaa); }
 @keyframes bob { 50% { transform: translateY(-8px); } }
 .logo { margin: 0; display: flex; flex-direction: column; align-items: center; line-height: .92; font-size: clamp(36px, 10vw, 112px); letter-spacing: 3px; }
-.logo span { display: flex; }
+.logo span { display: flex; text-transform: uppercase; color: transparent; } /* plain text for crawlers until the script swaps in the animated letters (<i>, which set their own colour) */
 .logo i { font-style: normal; display: inline-block; animation: drop .8s cubic-bezier(.3,1.5,.5,1) both; animation-delay: calc(var(--i) * .07s + .2s); }
 .logo .l1 i { color: #fff27a; text-shadow: 0 1px #ffd24a, 0 2px #ffb347, 0 3px #ff9a3a, 0 4px #ff7a3a, 0 5px #e0552a, 0 6px #b03a2a, 0 7px #6a1a2a, 0 8px #1b1026, 0 0 40px #ffb34788; }
 .logo .l2 i { color: #ff4d6d; text-shadow: 0 1px #ff3d8a, 0 2px #e02a8a, 0 3px #b81a8a, 0 4px #8a1a8a, 0 5px #5a1a7a, 0 6px #3a1060, 0 7px #2a0a4a, 0 8px #1b1026, 0 0 40px #ff3da688; }
@@ -359,3 +359,22 @@ dialog.wide { width: min(760px, 94vw); max-height: 92vh; overflow-y: auto; }
 .padnav button:focus, .padnav select:focus, .padnav input:focus, .padnav .scard:focus, .padnav a:focus { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ----- title screen: first screenful + readable text for players and search engines below it ----- */
+#scr-title { scrollbar-width: thin; scrollbar-color: #3b2560 transparent; }
+@media (prefers-reduced-motion: no-preference) { #scr-title { scroll-behavior: smooth; } }
+/* .title-main keeps the old centring of the title items (they used to be direct children of .scr) and their staggered entrance */
+#scr-title > .title-main { flex: 0 0 auto; width: 100%; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; opacity: 1; animation: none; }
+#scr-title .title-main > * { opacity: 0; }
+#scr-title.enter .title-main > * { animation: rise .55s cubic-bezier(.2,.9,.3,1.2) both; }
+#scr-title.enter .title-main > :nth-child(2) { animation-delay: .08s; } #scr-title.enter .title-main > :nth-child(3) { animation-delay: .16s; }
+#scr-title.enter .title-main > :nth-child(4) { animation-delay: .24s; } #scr-title.enter .title-main > :nth-child(5) { animation-delay: .32s; }
+body.classic #scr-title .title-main > * { opacity: 1; animation: none !important; }
+.about { flex: 0 0 auto; width: min(760px, 100%); margin-top: 20px; padding: 22px 24px 26px; scroll-margin-top: 24px; text-align: left; background: #120a20e6; border: 3px solid #3b2560; box-shadow: 0 0 0 2px var(--ink), 8px 8px 0 #000a; color: #e8dcff; font: 15px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.about h2 { margin: 28px 0 10px; font: 12px/1.6 "Press Start 2P", monospace; letter-spacing: 1px; color: var(--gold); }
+.about section:first-child h2 { margin-top: 0; }
+.about h3 { margin: 16px 0 4px; font-size: 15px; font-weight: 700; color: #6df0ff; }
+.about p { margin: 0 0 10px; }
+.about ol { margin: 0 0 12px; padding-left: 22px; }
+.about li { margin: 0 0 6px; }
+@media (max-width: 640px) { .about { padding: 16px 14px 20px; font-size: 14px; } }

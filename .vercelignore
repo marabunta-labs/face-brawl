@@ -1,0 +1,4 @@
+# Development-only files: not part of the published site
+/test-faces
+/test-stages
+/scripts

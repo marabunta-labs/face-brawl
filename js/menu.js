@@ -178,7 +178,7 @@ export function initMenu({ start, getFighters, onStagePick, onMode, onFight }) {
   addEventListener('keydown', (e) => {
     if (setup.hidden || classic || document.querySelector('dialog[open]') || starting) return;
     if (e.key === 'Escape' || e.key === 'Backspace' && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return prev();
-    if (cur === 'title' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); $('#pressStart').click(); return; }
+    if (cur === 'title' && (e.key === 'Enter' || e.key === ' ') && !e.target.closest?.('a[href]')) { e.preventDefault(); $('#pressStart').click(); return; } // (a focused footer link keeps its own Enter/Space)
     const group = cur === 'mode' ? $$('.mcard') : cur === 'stage' ? $$('.scard[data-stage]:not(.custom)') : null;
     if (group && /Arrow/.test(e.key)) {
       e.preventDefault();

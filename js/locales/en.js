@@ -1,6 +1,6 @@
 // English texts (the reference language: every other file must define the same keys).
 export default {
-  'doc.title': 'Face Brawl – turn your face into a pixel-art fighter | free browser fighting game',
+  'doc.title': 'Face Brawl – Free Browser Fighting Game With Your Face',
   'gear.label': 'Settings',
 
   // navigation
@@ -21,8 +21,39 @@ export default {
   'title.madeBy': 'Made by',
   'title.legal': 'Privacy and terms',
   'title.copy': 'FACE BRAWL · 1P/2P · YOUR FACE, YOUR FIGHTER',
+  'title.about': 'How to play and FAQ',
   'music.on': '🔊 MUSIC: ON',
   'music.off': '🔇 MUSIC: OFF',
+
+  // text under the title screen (how to play, modes, FAQ): plain text for search engines
+  'about.how.title': 'How to play Face Brawl',
+  'about.how.intro': 'Face Brawl is a free fighting game that runs in your browser: you give it a photo and your face becomes the fighter.',
+  'about.how.1': 'Press start and choose a mode: 1 player against the CPU, 2 players, or Arcade.',
+  'about.how.2': 'Add your face: upload a photo, take one with your webcam or send one from your phone. The game finds your face, cuts it out and turns it into pixel art on a boxer\'s body.',
+  'about.how.3': 'Pick a stage, either one of the six built-in backdrops or your own photo, and press Fight.',
+  'about.how.4': 'Land punches and kicks to knock out your rival. Every hit you take leaves bruises, swollen eyes and cuts on your own face.',
+  'about.how.keys': 'Controls: Player 1 moves with A and D, jumps with W, blocks with S, and punches, kicks and uses the super with F, G and H. Player 2 uses the arrow keys, with K, L and J for punch, kick and super. Against the CPU both key sets work, Esc or P pauses the fight, and you can remap the keys in Settings. On touch screens, on-screen buttons appear.',
+  'about.modes.title': 'Game modes',
+  'about.modes.cpu.t': '1 player',
+  'about.modes.cpu.d': 'You against the CPU on easy, normal or hard.',
+  'about.modes.2p.t': '2 players',
+  'about.modes.2p.d': 'Share one keyboard, or pair phones as controllers by scanning a QR code.',
+  'about.modes.arcade.t': 'Arcade',
+  'about.modes.arcade.d': 'Climb a ladder of rivals made from your saved faces and coloured clones, from easy to hard. Until you save some faces it uses sample rivals.',
+  'about.modes.moves': 'Every fighter can chain jab, cross and uppercut, kick, sweep, grab, dash, parry, attack in the air and unleash a SUPER rush when the bar is full. There are two pixel-art bodies, Boxer PRO and Female boxer, and the skin tone follows your face.',
+  'about.faq.title': 'Frequently asked questions',
+  'about.faq.q1': 'Is Face Brawl free?',
+  'about.faq.a1': 'Yes. It is free, needs no account and nothing to install: it runs in your browser.',
+  'about.faq.q2': 'Are my photos uploaded anywhere?',
+  'about.faq.a2': 'No. Face detection, cut-out, pixel art and damage effects all run inside your browser, so your photos are never uploaded or stored by us. Saved characters and stats stay in your browser\'s local storage. The privacy page has the details.',
+  'about.faq.q3': 'Do I need a webcam?',
+  'about.faq.a3': 'No. You can upload a photo, use your webcam, or scan a QR code to send a photo from your phone.',
+  'about.faq.q4': 'Can I play with a friend?',
+  'about.faq.a4': 'Yes. Choose 2 players and share one keyboard, or use phones as controllers. The phone connects directly to the game page, and you only need internet to pair them.',
+  'about.faq.q5': 'Does it work offline?',
+  'about.faq.a5': 'The first time you need an internet connection, because the face-detection model loads from a CDN. Without it the face editor opens with default features.',
+  'about.faq.q6': 'Which languages does it support?',
+  'about.faq.a6': 'English and Spanish. The game picks your browser language and you can change it in Settings.',
 
   // mode screen
   'mode.title': 'CHOOSE GAME MODE',
