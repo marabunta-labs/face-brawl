@@ -1,0 +1,12 @@
+# Face Brawl
+
+> Turn your face into a pixel-art fighter in this free browser fighting game. Play vs the CPU, 2 players or Arcade, no install. Photos never leave your device.
+
+## Pages
+- [Face Brawl – Free Browser Fighting Game With Your Face](https://face-brawl.vercel.app/): Turn your face into a pixel-art fighter in this free browser fighting game. Play vs the CPU, 2 players or Arcade, no install. Photos never leave your device.
+
+## About
+- [Marabunta Labs](https://marabunta-labs.vercel.app/): the lab that builds Face Brawl and other free tools.
+
+## Optional
+- [Face Brawl · Privacy, cookies and terms](https://face-brawl.vercel.app/legal): How Face Brawl handles your photos (they stay in your browser), the phone connection, optional analytics cookies, third-party services and the sample faces.
