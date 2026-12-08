@@ -326,6 +326,7 @@ dialog.wide { width: min(760px, 94vw); max-height: 92vh; overflow-y: auto; }
 .bgctl input { flex: 1; min-width: 0; }
 
 .copy a { color: #b9a8d6; }
+.copy a:focus-visible { outline: 2px solid #b9a8d6; outline-offset: 2px; }
 
 /* button that opens the character picker */
 .pickbtn { display: block; margin: 8px auto 2px; }

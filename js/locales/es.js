@@ -20,6 +20,8 @@ export default {
   'title.legal': 'Privacidad y términos',
   'title.copy': 'FACE BRAWL · 1P/2P · TU CARA, TU LUCHADOR',
   'title.about': 'Cómo jugar y preguntas frecuentes',
+  'title.kofi': '☕ Invítame a un café',
+  'title.kofiLabel': 'Apoya este proyecto con una propina en Ko-fi',
   'music.on': '🔊 MÚSICA: ON',
   'music.off': '🔇 MÚSICA: OFF',
 

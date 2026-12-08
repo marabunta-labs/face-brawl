@@ -22,6 +22,8 @@ export default {
   'title.legal': 'Privacy and terms',
   'title.copy': 'FACE BRAWL · 1P/2P · YOUR FACE, YOUR FIGHTER',
   'title.about': 'How to play and FAQ',
+  'title.kofi': '☕ Buy me a coffee',
+  'title.kofiLabel': 'Support this project with a tip on Ko-fi',
   'music.on': '🔊 MUSIC: ON',
   'music.off': '🔇 MUSIC: OFF',
 
