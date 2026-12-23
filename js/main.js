@@ -41,6 +41,9 @@ const MESSAGES = {
   nodetector: ['status.noDetector', 'warn'],
 };
 
+// PostHog events: phTrack comes from consent-ga.js and does nothing without consent or key.
+const track = (event, props) => window.phTrack && window.phTrack(event, props);
+
 /** Shows a status line under a slot. key = i18n key (kept on the element so a language change re-translates it). */
 function setStatus(slot, key, cls = '', vars = null) {
   const s = $('.status', slot.el);
@@ -48,6 +51,8 @@ function setStatus(slot, key, cls = '', vars = null) {
   if (vars) s.dataset.i18nVars = JSON.stringify(vars); else delete s.dataset.i18nVars;
   s.textContent = t(key, vars);
   s.className = 'status ' + cls;
+  if (key === 'status.faceOk') track('photo_ok');
+  else if (cls === 'err' || cls === 'warn') track('photo_problem', { status: key });
 }
 
 function drawStrip(slot, fighter) {
@@ -749,12 +754,14 @@ function startGame() {
   const mode = $('#mode').value;
   session = null;
   if (mode === 'arcade') return startArcade();
+  track('match_started', { mode, diff: $('#diff').value });
   // classic modes: cpu / 2p
   launchMatch({
     p2: slots.p2.fighter,
     diff: $('#diff').value,
     mode,
     onOver: (p1Won, winner) => {
+      track('match_finished', { mode, won: p1Won });
       $('#endbar').hidden = false;
       if (mode === 'cpu') roster.recordResult({ result: p1Won ? 'win' : 'loss', mode, byKo: !game?.byTime, opponent: 'CPU' });
     },
@@ -777,6 +784,7 @@ function buildLadder() {
 }
 function startArcade() {
   session = { kind: 'arcade', ladder: buildLadder(), round: 0, wins: 0 };
+  track('match_started', { mode: 'arcade' });
   nextArcade();
 }
 
@@ -828,6 +836,7 @@ async function nextArcade() {
   });
 }
 function finishArcade(cleared) {
+  track('arcade_finished', { cleared, wins: session.wins });
   roster.recordArcade(session.wins);
   if (cleared) roster.recordTournamentWin();
   roster.recordResult({ result: cleared ? 'win' : 'loss', mode: 'arcade', opponent: `Arcade x${session.wins}` });
@@ -873,10 +882,10 @@ $('#replay').addEventListener('click', async () => {
   const ext = blob.type.includes('mp4') ? 'mp4' : 'webm';
   const file = new File([blob], `face-brawl.${ext}`, { type: blob.type });
   if (navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: 'FACE BRAWL' }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.share({ files: [file], title: 'FACE BRAWL' }); track('replay_shared'); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+  a.href = URL.createObjectURL(file); a.download = file.name; a.click(); track('replay_saved');
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   $('#replay').textContent = t('end.replaySaved');
 });

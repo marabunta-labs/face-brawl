@@ -83,7 +83,7 @@ preview and the webcam.
 
 **Analytics (optional):** `consent-ga.js` shows a cookie notice and loads Google Analytics 4 only after the visitor
 accepts. It does nothing while the `data-ga-id` attribute of its `<script>` tag (in `index.html` and `legal.html`) is empty:
-to turn it on, put your GA4 measurement ID there (`data-ga-id="G-XXXXXXXXXX"`). `data-privacy` points to the privacy page
+to turn it on, put your GA4 measurement ID there (`data-ga-id="G-XXXXXXXXXX"`). PostHog (events and errors) rides on the same consent: set `data-ph-key` (project API key `phc_...`) on that same tag; empty = off. Game events use `window.phTrack`. `data-privacy` points to the privacy page
 (`/legal`), which documents the cookies and has a "Manage cookies" button.
 
 The repository includes a few sample photos of public figures (`test-faces/`, and their pixel-art versions in
